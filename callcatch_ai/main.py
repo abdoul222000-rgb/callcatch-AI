@@ -280,7 +280,7 @@ def register_submit(
         country=country_clean,
         currency=currency,
         avg_ticket_usd=final_ticket,
-        monthly_plan_price=99.0,
+        monthly_plan_price=83.0,
         subscription_status="TRIAL",
         trial_ends_at=datetime.utcnow() + timedelta(days=7),
         custom_missed_text=default_missed_text

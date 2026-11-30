@@ -514,7 +514,7 @@
                     </div>
                     <div>
                         <div class="text-[11px] text-slate-400 font-bold uppercase tracking-wider" data-i18n="roi_cost">Coût CallCatch AI</div>
-                        <div class="text-2xl sm:text-3xl font-black text-white mt-1">99 $ / mois</div>
+                        <div class="text-2xl sm:text-3xl font-black text-white mt-1">83 $ / mois</div>
                         <div class="text-[10px] text-emerald-400 mt-0.5" data-i18n="roi_fixed">Forfait fixe sans commission</div>
                     </div>
                     <div>
@@ -557,8 +557,8 @@
             </div>
 
             <div class="flex items-baseline gap-2 mb-6">
-                <span class="text-5xl font-black text-white">99 $</span>
-                <span class="text-sm font-semibold text-slate-400" data-i18n="plan_period">/ mois (ou 99 €)</span>
+                <span class="text-5xl font-black text-white">83 $</span>
+                <span class="text-sm font-semibold text-slate-400" data-i18n="plan_period">/ mois (ou 83 €)</span>
             </div>
 
             <p class="text-xs text-slate-400 mb-6 leading-relaxed" data-i18n="plan_desc">
@@ -625,6 +625,36 @@
             </div>
         </div>
     </section>
+
+    <!-- MODAL DE CONVERSION CHOC APRÈS LE TEST SIMULATEUR -->
+    <div id="simConversionModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-slate-900 border-2 border-emerald-500 rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative">
+            <button onclick="document.getElementById('simConversionModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-emerald-500/40 shadow-lg shadow-emerald-500/20">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-black uppercase tracking-wider">Ce chantier a été sauvé en 4.2s !</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-3">Ne laissez plus un concurrent voler vos appels manqués</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Activez CallCatch AI sur votre téléphone en 2 minutes. <strong>7 jours d'essai 100% gratuit</strong> (0 € débité aujourd'hui), puis seulement <strong>83 $/mois</strong> sans engagement.
+            </p>
+            <div class="mt-6 space-y-3">
+                <a href="https://whop.com/callcatch-ai-ten/callcatch-pro" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black py-4 rounded-xl text-sm shadow-xl shadow-emerald-500/30 transition transform hover:scale-[1.02]">
+                    <span>Démarrer l'Essai Gratuit 7 Jours (0 € aujourd'hui)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="/register" class="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs transition border border-slate-700">
+                    <span>Créer un compte sans carte bancaire</span>
+                </a>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-3 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-shield-check text-emerald-400"></i>
+                <span>Garantie 1er chantier sauvé ou 0 € débité • Résiliation 1 clic</span>
+            </p>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="bg-slate-950 border-t border-slate-800/80 py-10 mt-auto">
@@ -716,7 +746,7 @@
                 price_subhead: "Zéro mauvaise surprise. Zéro commission cachée sur vos chantiers.",
                 plan_badge: "Plan PRO Artisans",
                 plan_trial_badge: "7 jours d'essai offerts",
-                plan_period: "/ mois (ou 99 €)",
+                plan_period: "/ mois (ou 83 €)",
                 plan_desc: "Conçu pour les artisans indépendants, TPE et PME du bâtiment qui veulent verrouiller 100% de leurs appels manqués sans embaucher.",
                 feature_1: "SMS automatique en < 5s dès qu'un appel est manqué",
                 feature_2: "IA conversationnelle personnalisée avec le nom de votre boîte",
@@ -1071,6 +1101,12 @@
                 btnIcon.className = "fa-solid fa-rotate-right text-lg";
                 btnText.textContent = currentLang === 'fr' ? "RELANCER UN AUTRE TEST" : "RUN ANOTHER TEST";
                 isSimulating = false;
+
+                // Afficher le modal d'activation 7 jours d'essai après 1.2s
+                setTimeout(() => {
+                    const convModal = document.getElementById('simConversionModal');
+                    if (convModal) convModal.classList.remove('hidden');
+                }, 1200);
             }, 11500);
         }
 
@@ -1112,7 +1148,7 @@
             // Calculs : 82% des appels sont perdus sans système automatique
             const monthlyLostJobs = calls * 4.33 * 0.82;
             const monthlyLoss = Math.round(monthlyLostJobs * ticket);
-            const callcatchCost = 99; // $ ou €
+            const callcatchCost = 83; // $ ou €
             const netGain = Math.max(0, monthlyLoss - callcatchCost);
             const roiPct = Math.round((netGain / callcatchCost) * 100);
 
