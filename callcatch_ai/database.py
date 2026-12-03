@@ -61,7 +61,7 @@ class Contractor(Base):
     currency = Column(String(10), default="USD") # "USD", "EUR", "CHF"
     avg_ticket_usd = Column(Float, default=450.0) # Gain moyen par intervention (USD, EUR ou CHF)
     subscription_active = Column(Boolean, default=True)
-    monthly_plan_price = Column(Float, default=99.0) # 99$/mois, 99€/mois ou 99 CHF/mois
+    monthly_plan_price = Column(Float, default=83.0) # 83$/mois, 83€/mois ou 83 CHF/mois
     subscription_status = Column(String(30), default="TRIAL") # TRIAL, ACTIVE, CANCELLED
     trial_ends_at = Column(DateTime, nullable=True)
     subscription_id = Column(String(100), nullable=True)
@@ -96,7 +96,7 @@ class Contractor(Base):
     @property
     def days_left_in_trial(self) -> int:
         if not self.trial_ends_at:
-            return 14
+            return 7
         delta = self.trial_ends_at - datetime.utcnow()
         return max(0, delta.days)
 
@@ -182,8 +182,8 @@ class SubscriptionOrder(Base):
     company_name = Column(String(150), nullable=False)
     city = Column(String(100), default="Tampa")
     state = Column(String(50), default="FL")
-    plan_name = Column(String(80), default="Pro Auto-Catch ($99/mo)")
-    amount_usd = Column(Float, default=99.0)
+    plan_name = Column(String(80), default="Pro Auto-Catch ($83/mo)")
+    amount_usd = Column(Float, default=83.0)
     currency = Column(String(10), default="USD") # USD, EUR, CHF
     billing_cycle = Column(String(20), default="MONTHLY")
     status = Column(String(30), default="ACTIVE") # ACTIVE, TRIALING, COMPLETED
@@ -231,7 +231,7 @@ def init_db():
                 business_type="Plumbing & HVAC",
                 twilio_phone_number="+15128889479",
                 avg_ticket_usd=550.0,
-                monthly_plan_price=99.0,
+                monthly_plan_price=83.0,
                 subscription_status="TRIAL",
                 trial_ends_at=datetime.utcnow() + timedelta(days=7),
                 custom_missed_text="Hey! This is Mike with Lone Star Plumbing. Sorry I missed your call, I'm currently on a job. How can we help you right now?"

@@ -576,12 +576,12 @@ def founder_activate_pro(
     authorized: bool = Depends(get_current_founder),
     db: Session = Depends(get_db)
 ):
-    """Valide définitivement l'abonnement PRO ($99/mo) après confirmation du virement sur Grey"""
+    """Valide définitivement l'abonnement PRO ($83/mo) après confirmation du virement sur Grey"""
     contractor = db.query(Contractor).filter(Contractor.id == contractor_id).first()
     if contractor:
         contractor.subscription_status = "ACTIVE"
         contractor.subscription_active = True
-        contractor.monthly_plan_price = 99.0
+        contractor.monthly_plan_price = 83.0
         
         pending_order = db.query(SubscriptionOrder).filter(
             SubscriptionOrder.customer_email == contractor.email,
@@ -599,8 +599,8 @@ def founder_activate_pro(
                 company_name=contractor.business_name,
                 city="US Client",
                 state="US",
-                plan_name="Pro Auto-Catch ($99/mo)",
-                amount_usd=99.0,
+                plan_name="Pro Auto-Catch ($83/mo)",
+                amount_usd=83.0,
                 status="ACTIVE",
                 payment_method="Lead Bank (Direct ACH ••••9479)",
                 next_billing_date=datetime.utcnow() + timedelta(days=30),
@@ -786,12 +786,13 @@ def simulate_upgrade(
     current_contractor: Contractor = Depends(get_current_contractor),
     db: Session = Depends(get_db)
 ):
-    """Bascule immédiatement l'artisan en Plan PRO ($99/mo) pour tester le flux complet et voir grimper le MRR"""
+    """Bascule immédiatement l'artisan en Plan PRO ($83/mo) pour tester le flux complet et voir grimper le MRR"""
     current_contractor.subscription_status = "ACTIVE"
     current_contractor.subscription_active = True
+    current_contractor.monthly_plan_price = 83.0
     current_contractor.subscription_id = f"sub_us_{random.randint(100000, 999999)}"
     db.commit()
-    return {"success": True, "status": "ACTIVE", "plan": "PRO ($99/mo)"}
+    return {"success": True, "status": "ACTIVE", "plan": "PRO ($83/mo)"}
 
 
 @app.post("/webhook/lemonsqueezy")
@@ -1192,17 +1193,17 @@ async def update_contractor_country(
         if selected_country in ["BE", "FR"]:
             current_contractor.currency = "EUR"
             current_contractor.avg_ticket_usd = 350.0
-            current_contractor.monthly_plan_price = 99.0
+            current_contractor.monthly_plan_price = 83.0
             current_contractor.custom_missed_text = f"Bonjour ! C'est {current_contractor.owner_name} de {current_contractor.business_name}. Navré d'avoir manqué votre appel, je suis actuellement en pleine intervention. Comment puis-je vous aider dès maintenant ?"
         elif selected_country == "CH":
             current_contractor.currency = "CHF"
             current_contractor.avg_ticket_usd = 450.0
-            current_contractor.monthly_plan_price = 99.0
+            current_contractor.monthly_plan_price = 83.0
             current_contractor.custom_missed_text = f"Bonjour ! C'est {current_contractor.owner_name} de {current_contractor.business_name}. Navré d'avoir manqué votre appel, je suis en intervention. Comment puis-je vous aider ?"
         else:
             current_contractor.currency = "USD"
             current_contractor.avg_ticket_usd = 450.0
-            current_contractor.monthly_plan_price = 99.0
+            current_contractor.monthly_plan_price = 83.0
             current_contractor.custom_missed_text = f"Hey! This is {current_contractor.owner_name} with {current_contractor.business_name}. Sorry I missed your call, I'm currently on a job. How can we help you right now?"
         db.commit()
     return RedirectResponse(url="/dashboard", status_code=303)
@@ -1245,15 +1246,18 @@ async def whop_webhook(request: Request, db: Session = Depends(get_db)):
 
     if action in ["membership.went_valid", "payment.succeeded"]:
         contractor.subscription_active = True
+        contractor.subscription_status = "ACTIVE"
+        contractor.monthly_plan_price = 83.0
         contractor.whop_membership_id = str(membership_id) if membership_id else None
         contractor.whop_plan_id = str(plan_id) if plan_id else None
         db.commit()
-        return {"status": "success", "event": action, "contractor": contractor.email, "subscription_active": True}
+        return {"status": "success", "event": action, "contractor": contractor.email, "subscription_active": True, "subscription_status": "ACTIVE"}
 
     elif action in ["membership.went_invalid", "membership.cancelled"]:
         contractor.subscription_active = False
+        contractor.subscription_status = "CANCELLED"
         db.commit()
-        return {"status": "success", "event": action, "contractor": contractor.email, "subscription_active": False}
+        return {"status": "success", "event": action, "contractor": contractor.email, "subscription_active": False, "subscription_status": "CANCELLED"}
 
     return {"status": "received", "event": action}
 
